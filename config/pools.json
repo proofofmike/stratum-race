@@ -683,18 +683,18 @@
         }
       ],
       "features": {
-        "tls": false,
+        "tls": true,
         "lightning": false,
         "tor": false,
-        "sv2": false
+        "sv2": true
       },
-      "notes": "Non-custodial direct coinbase payouts with native TLS across nine regions and five SHA-256 coins.",
+      "notes": "Non-custodial direct coinbase payouts. TLS on port 16060 and Stratum V2 on port 3333.",
       "first_added_utc": "2025-01-01T00:00:00Z",
       "tagline": "Non-Custodial Solo Mining",
       "description": "SoloFury is a non-custodial solo mining pool built on a ckpool fork. 1% fee with direct coinbase payouts. No registration required.",
       "founded": "2026",
       "payout_method": "Direct coinbase (non-custodial).",
-      "geographic_presence": "Multiple regional endpoints available.",
+      "geographic_presence": "Multiple regional servers. See solofury.com for the full list.",
       "software": {
         "stratum": "ckpool fork (open source)",
         "bitcoin": null
