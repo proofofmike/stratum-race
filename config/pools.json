@@ -263,45 +263,6 @@
       ]
     },
     {
-      "name": "binance_pool",
-      "display_name": "Binance Pool",
-      "host": "bs.poolbinance.com",
-      "port": 3333,
-      "operator": "Binance Pool",
-      "pool_type": "shared",
-      "groups": [
-        "all",
-        "asia"
-      ],
-      "payout_type": "FPPS",
-      "fee_pct": null,
-      "website_url": "https://pool.binance.com/",
-      "location": "Global",
-      "stratum_endpoints": [
-        {
-          "host": "bs.poolbinance.com",
-          "port": 3333
-        }
-      ],
-      "features": {
-        "tls": false,
-        "lightning": false,
-        "tor": false,
-        "sv2": false
-      },
-      "notes": "Daily BTC earnings credited custodially to the miner's Binance Funding Wallet.",
-      "first_added_utc": "2025-01-01T00:00:00Z",
-      "tagline": "Exchange-Integrated Mining",
-      "description": "Binance Pool is the mining service operated by Binance. Earnings are credited directly to the miner's Binance Funding Wallet. Public documentation on connection details, fees, and infrastructure is limited.",
-      "founded": "2020",
-      "payout_method": "Custodial \u2014 earnings credited to Binance account balance.",
-      "geographic_presence": "Not publicly disclosed.",
-      "fees": null,
-      "mempool_slugs": [
-        "binancepool"
-      ]
-    },
-    {
       "name": "braiins_pool",
       "display_name": "Braiins Pool",
       "host": "stratum.braiins.com",

@@ -61,11 +61,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stratumrace.com/pool/binance_pool</loc>
-    <changefreq>hourly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://stratumrace.com/pool/braiins_pool</loc>
     <changefreq>hourly</changefreq>
     <priority>0.6</priority>
