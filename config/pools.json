@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updated_utc": "2026-07-19T00:00:00Z",
+  "updated_utc": "2026-12-07T00:00:00Z",
   "pools": [
     {
       "name": "ocean",
@@ -1094,6 +1094,53 @@
       "geographic_presence": "Europe, United States, and Asia (geo-routed).",
       "fees": {
         "Solo": 1.5
+      }
+    },
+    {
+      "name": "chauffagistes",
+      "display_name": "Les Chauffagistes",
+      "host": "chauffagistes-pool.fr",
+      "port": 3333,
+      "operator": "Les Chauffagistes",
+      "pool_type": "solo",
+      "groups": [
+        "all",
+        "europe"
+      ],
+      "payout_type": "Solo / Shared",
+      "fee_pct": 0,
+      "website_url": "https://chauffagistes-btc.fr/",
+      "location": "Europe (France)",
+      "stratum_endpoints": [
+        {
+          "host": "chauffagistes-pool.fr",
+          "port": 3333
+        }
+      ],
+      "features": {
+        "tls": false,
+        "lightning": false,
+        "tor": false,
+        "sv2": false
+      },
+      "notes": "French community pool focused on home mining and reusing mining heat for heating. No fees on blocks; infrastructure is funded by donations.",
+      "notes_url": "https://chauffagistes-btc.fr/pool/modes",
+      "stats_api": "https://api.chauffagistes-btc.fr/v1/pool",
+      "stats_api_type": "chauffagistes",
+      "first_added_utc": "2026-12-07T00:00:00Z",
+      "tagline": "0% Fee Community Mining, Heat Reuse",
+      "description": "Les Chauffagistes is a French community-driven Bitcoin mining pool focused on decentralization, home mining and reusing the heat from mining machines to warm homes and buildings. It charges 0% on blocks, needs no node or KYC (just a Bitcoin address), and offers three modes: solo, collaborative (mine with friends to a wallet you choose) and pooled. Built on CKPool and CKProxy with redundant servers and failover.",
+      "founded": null,
+      "payout_method": "Solo: block reward paid directly to the miner's wallet. Collaborative: reward paid to the wallet set as the stratum user, split by the group's own rules. Pool: reward paid to a multi-signature wallet held by several members, then redistributed in proportion to each miner's share difficulty.",
+      "geographic_presence": "Europe (France).",
+      "software": {
+        "stratum": "CKPool / CKProxy",
+        "bitcoin": null
+      },
+      "fees": {
+        "Solo": 0,
+        "Collaborative": 0,
+        "Pool": 0
       }
     }
   ]

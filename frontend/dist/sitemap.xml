@@ -155,4 +155,9 @@
     <changefreq>hourly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://stratumrace.com/pool/chauffagistes</loc>
+    <changefreq>hourly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>
