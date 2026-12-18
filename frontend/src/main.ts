@@ -6,6 +6,12 @@ import './assets/main.css'
 
 const router = createRouter({
   history: createWebHistory(),
+  // Back/forward restores the previous scroll position; hash links
+  // (e.g. /about#open-source) scroll to their section.
+  scrollBehavior(to, _from, savedPosition) {
+    if (savedPosition) return savedPosition
+    if (to.hash) return { el: to.hash, top: 16 }
+  },
   routes: [
     {
       path: '/',

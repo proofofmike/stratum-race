@@ -5,7 +5,7 @@ import { useRaceStore } from '@/stores/raceStore'
 import { useVantageNames } from '@/composables/useVantageNames'
 import ValidationStatusBadge from '@/components/ValidationStatusBadge.vue'
 import PoolHistoryChart from '@/components/PoolHistoryChart.vue'
-import type { TimeFrame, PoolStats, RecentBlock, RaceResult, PoolHistoryPoint, ValidationStatus } from '@/types'
+import type { TimeFrame, PoolStats, RecentBlock, RaceResult, PoolHistoryPoint, ValidationStatus, StratumEndpoint } from '@/types'
 
 const route = useRoute()
 const router = useRouter()
@@ -295,6 +295,18 @@ function connectStr(host: string, port: number): string {
   return `stratum+tcp://${host}:${port}`
 }
 
+/** "https://github.com/org/repo" -> "github.com/org/repo" */
+function repoLabel(url: string): string {
+  return url.replace(/^https?:\/\//, '').replace(/\/$/, '')
+}
+
+/** Endpoints other than the primary host:port, shown as a compact port list. */
+const otherPorts = computed(() =>
+  ((poolConfigEntry.value?.stratum_endpoints ?? []) as StratumEndpoint[]).filter(
+    (e) => !(e.host === poolConfigEntry.value?.host && e.port === poolConfigEntry.value?.port),
+  ),
+)
+
 const validationStatus = computed<ValidationStatus>(() =>
   (snap.value?.validation_status as ValidationStatus) ?? 'pending'
 )
@@ -348,6 +360,12 @@ const poolRank = computed<number | null>(() => {
               <span v-if="p.features?.lightning" class="tag tag-feature">⚡ Lightning</span>
               <span v-if="p.features?.tor" class="tag tag-feature">Tor</span>
               <span v-if="p.features?.sv2" class="tag tag-feature">SV2</span>
+              <router-link
+                v-if="p.open_source?.stratum_repo"
+                to="/about#open-source"
+                class="tag tag-feature tag-open-source"
+                title="This pool publishes its stratum server code. Click to learn more."
+              >Open source</router-link>
             </div>
           </div>
           <ValidationStatusBadge :status="validationStatus" :last-verified-utc="snap?.last_verified_utc ?? null" />
@@ -367,6 +385,15 @@ const poolRank = computed<number | null>(() => {
             <h4>Primary Stratum</h4>
             <code class="connect-str">{{ connectStr(p.host, p.port) }}</code>
           </div>
+          <div v-if="otherPorts.length" class="detail-item">
+            <h4>Other Ports</h4>
+            <ul class="port-list">
+              <li v-for="e in otherPorts" :key="`${e.host}:${e.port}`">
+                <span class="port-label">{{ e.label ?? 'Alternate' }}</span>
+                <code class="port-num">{{ e.host === p.host ? e.port : `${e.host}:${e.port}` }}</code>
+              </li>
+            </ul>
+          </div>
 
           <div v-if="p.geographic_presence" class="detail-item">
             <h4>Infrastructure</h4>
@@ -379,6 +406,17 @@ const poolRank = computed<number | null>(() => {
               <span v-if="p.software?.stratum">{{ p.software.stratum }}</span>
               <span v-if="p.software?.stratum && p.software?.bitcoin"> · </span>
               <span v-if="p.software?.bitcoin">{{ p.software.bitcoin }}</span>
+            </p>
+          </div>
+          <div v-if="p.open_source?.stratum_repo" class="detail-item">
+            <h4>Source Code</h4>
+            <p>
+              Stratum server:
+              <a :href="p.open_source.stratum_repo" target="_blank" rel="noopener">{{ repoLabel(p.open_source.stratum_repo) }}</a>
+            </p>
+            <p v-if="p.open_source.node_repo">
+              Bitcoin node:
+              <a :href="p.open_source.node_repo" target="_blank" rel="noopener">{{ repoLabel(p.open_source.node_repo) }}</a>
             </p>
           </div>
         </div>
@@ -631,6 +669,12 @@ const poolRank = computed<number | null>(() => {
 .tag-fee     { background: rgba(52,211,153,0.12); color: var(--success); }
 .tag-loc     { background: rgba(148,163,184,0.12); color: var(--text-secondary); }
 .tag-feature { background: rgba(139,92,246,0.12); color: #a78bfa; }
+.tag-open-source { background: rgba(52,211,153,0.12); color: var(--success); text-decoration: none; }
+.tag-open-source:hover { background: rgba(52,211,153,0.2); }
+.port-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.3rem; }
+.port-list li { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; max-width: 22rem; }
+.port-label { font-size: 0.875rem; color: var(--text-secondary); }
+.port-num { font-family: var(--font-mono); font-size: 0.875rem; color: var(--accent); }
 
 .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; margin-bottom: 0.75rem; }
 .info-block { display: flex; flex-direction: column; gap: 0.25rem; }

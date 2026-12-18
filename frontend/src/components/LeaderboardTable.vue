@@ -2,6 +2,10 @@
 import { computed, ref } from 'vue'
 import { useRaceStore } from '@/stores/raceStore'
 import type { PoolStats } from '@/types'
+import OpenSourceBadge from '@/components/OpenSourceBadge.vue'
+import { useOpenSource } from '@/composables/useOpenSource'
+
+const { isOpenSource } = useOpenSource()
 
 const store = useRaceStore()
 
@@ -203,9 +207,16 @@ function fmtInt(val: number | null | undefined): string {
           </tr>
         </thead>
         <tbody>
-          <tr v-for="(row, idx) in sortedRows" :key="row.poolName" class="leaderboard-row">
+          <tr
+            v-for="(row, idx) in sortedRows"
+            :key="row.poolName"
+            class="leaderboard-row"
+            :class="{ 'row-open-source': isOpenSource(row.poolName) }"
+          >
             <td class="col-rank">{{ idx + 1 }}</td>
-            <td class="col-pool">{{ row.displayName }}</td>
+            <td class="col-pool">
+              <router-link :to="`/pool/${row.poolName}`" class="pool-link">{{ row.displayName }}</router-link><OpenSourceBadge :pool-name="row.poolName" />
+            </td>
             <td class="col-numeric col-median">
               <div class="median-cell">
                 <span class="median-value">{{ fmt(row.stats?.median_ms) }}</span>
@@ -230,6 +241,11 @@ function fmtInt(val: number | null | undefined): string {
         </tbody>
       </table>
     </div>
+    <p v-if="sortedRows.some((r) => isOpenSource(r.poolName))" class="os-legend">
+      <span class="os-legend-swatch" aria-hidden="true"></span>
+      Green rows publish their stratum server code.
+      <router-link to="/about#open-source">Why it matters</router-link>
+    </p>
   </div>
 </template>
 
@@ -291,6 +307,31 @@ function fmtInt(val: number | null | undefined): string {
 .leaderboard-row:hover {
   background-color: var(--surface-elevated);
 }
+.row-open-source {
+  background-color: rgba(52, 211, 153, 0.08);
+  box-shadow: inset 3px 0 0 var(--success);
+}
+.row-open-source:hover {
+  background-color: rgba(52, 211, 153, 0.15);
+}
+.os-legend {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+.os-legend-swatch {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 2px;
+  background: rgba(52, 211, 153, 0.18);
+  box-shadow: inset 3px 0 0 var(--success);
+}
+.os-legend a {
+  color: var(--accent);
+}
 
 .col-rank {
   width: 3rem;
@@ -302,6 +343,15 @@ function fmtInt(val: number | null | undefined): string {
   font-family: var(--font-sans);
   font-weight: 500;
   color: var(--text-primary);
+}
+.pool-link {
+  color: inherit;
+  text-decoration: none;
+}
+.pool-link:hover,
+.pool-link:focus-visible {
+  color: var(--accent-hover);
+  text-decoration: underline;
 }
 
 .col-numeric {

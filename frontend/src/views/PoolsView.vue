@@ -2,7 +2,11 @@
 import { computed, onMounted, onBeforeUnmount, ref } from 'vue'
 import { useRaceStore } from '@/stores/raceStore'
 import ValidationStatusBadge from '@/components/ValidationStatusBadge.vue'
+import OpenSourceBadge from '@/components/OpenSourceBadge.vue'
+import { useOpenSource } from '@/composables/useOpenSource'
 import type { ValidationStatus } from '@/types'
+
+const { isOpenSource } = useOpenSource()
 
 const store = useRaceStore()
 
@@ -374,13 +378,14 @@ function formatMedian(ms: number | null): string {
           </tr>
         </thead>
         <tbody>
-          <tr v-for="row in filteredRows" :key="row.name">
+          <tr v-for="row in filteredRows" :key="row.name" :class="{ 'row-open-source': isOpenSource(row.name) }">
             <!-- Pool name -->
             <td class="col-name sticky-col">
               <div class="pool-name-cell">
                 <router-link :to="`/pool/${row.name}`" class="pool-link">
                   {{ row.displayName }}
                 </router-link>
+                <OpenSourceBadge :pool-name="row.name" />
                 <a
                   v-if="row.websiteUrl"
                   :href="row.websiteUrl"
@@ -580,6 +585,10 @@ function formatMedian(ms: number | null): string {
 .pools-table tbody tr:nth-child(even) td { background: var(--row-alt); }
 .pools-table tbody tr:hover td { background: var(--row-hover); }
 .pools-table tbody tr:last-child td { border-bottom: none; }
+/* Open-source pools: opaque green so the sticky name cell stays solid when scrolled */
+.pools-table tbody tr.row-open-source td { background: #1c2929; }
+.pools-table tbody tr.row-open-source:hover td { background: #1e3631; }
+.pools-table tbody tr.row-open-source td.sticky-col { box-shadow: inset 3px 0 0 var(--success); }
 
 .sticky-col {
   position: sticky;

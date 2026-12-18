@@ -125,6 +125,8 @@ export interface PoolConfig {
   stratum_endpoints?: StratumEndpoint[]
   features?: PoolFeatures
   software?: { stratum?: string; bitcoin?: string }
+  /** Published source the pool runs. Badge shows when stratum_repo is set. */
+  open_source?: { stratum_repo?: string | null; node_repo?: string | null; checked_utc?: string }
   notes?: string
   notes_url?: string
   first_added_utc?: string

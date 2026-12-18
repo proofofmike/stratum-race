@@ -5,6 +5,7 @@ import { useRaceStore } from '@/stores/raceStore'
 import { useTimezone } from '@/composables/useTimezone'
 import { useVantageNames } from '@/composables/useVantageNames'
 import type { RecentBlock } from '@/types'
+import OpenSourceBadge from '@/components/OpenSourceBadge.vue'
 
 const props = withDefaults(defineProps<{
   poolTypeFilter?: 'all' | 'solo'
@@ -162,12 +163,12 @@ function navigateToBlock(height: number) {
             <td class="col-miner">{{ row.block_miner || 'Unknown' }}</td>
             <td class="col-winner">
               <span v-if="row.winner">
-                {{ store.displayName(row.winner) }}
+                {{ store.displayName(row.winner) }}<OpenSourceBadge :pool-name="row.winner" />
               </span>
               <span v-else class="text-muted">—</span>
             </td>
             <td class="col-runner-up">
-              <span v-if="row.runnerUp">{{ store.displayName(row.runnerUp) }}</span>
+              <span v-if="row.runnerUp">{{ store.displayName(row.runnerUp) }}<OpenSourceBadge :pool-name="row.runnerUp" /></span>
               <span v-else class="text-muted">—</span>
             </td>
             <td class="col-gap">

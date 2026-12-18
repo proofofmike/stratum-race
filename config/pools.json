@@ -321,6 +321,26 @@
         {
           "host": "stratum.ckpool.org",
           "port": 3333
+        },
+        {
+          "host": "stratum.ckpool.org",
+          "port": 4334,
+          "label": "High difficulty (rentals)"
+        },
+        {
+          "host": "stratum.ckpool.org",
+          "port": 3336,
+          "label": "Stratum V2"
+        },
+        {
+          "host": "stratum.ckpool.org",
+          "port": 4336,
+          "label": "Stratum V2, high difficulty (rentals)"
+        },
+        {
+          "host": "stratum.ckpool.org",
+          "port": 3337,
+          "label": "Stratum V2 job declaration (experimental)"
         }
       ],
       "features": {
@@ -337,7 +357,7 @@
       "description": "CKPool is the trust anchor of Bitcoin solo mining. Operational since 2014, its open-source ckpool/libckpool software powers the majority of solo pools in the ecosystem \u2014 including AtlasPool, Parasite, Braiins Solo, and many others listed on this site. The pool requires no registration; miners connect with their Bitcoin address and receive the full block reward (minus 2% fee) directly in the coinbase transaction.",
       "founded": "2014",
       "payout_method": "Direct coinbase (non-custodial). The miner's address is placed directly in the block's coinbase transaction. No account, no withdrawal, no custody.",
-      "geographic_presence": "Servers in US-East, US-West, Germany, Singapore, and Australia. Connecting to stratum.ckpool.org automatically routes to the nearest server.",
+      "geographic_presence": "Six stratum servers: US West, US East, Germany, France, Singapore and Australia. Connecting to stratum.ckpool.org automatically picks the lowest-latency server and fails over to another if it goes down.",
       "software": {
         "stratum": "ckpool",
         "bitcoin": "Bitcoin Core (modified)"
@@ -348,7 +368,12 @@
       "mempool_slugs": [
         "ckpool",
         "solock"
-      ]
+      ],
+      "open_source": {
+        "stratum_repo": "https://github.com/ckolivas/ckpool",
+        "node_repo": null,
+        "checked_utc": "2026-12-13"
+      }
     },
     {
       "name": "atlaspool",
@@ -369,13 +394,34 @@
         {
           "host": "solo.atlaspool.io",
           "port": 3333
+        },
+        {
+          "host": "solo.atlaspool.io",
+          "port": 4333,
+          "tls": true,
+          "label": "TLS"
+        },
+        {
+          "host": "solo.atlaspool.io",
+          "port": 4334,
+          "label": "High difficulty (rentals)"
+        },
+        {
+          "host": "solo.atlaspool.io",
+          "port": 3336,
+          "label": "Stratum V2"
+        },
+        {
+          "host": "solo.atlaspool.io",
+          "port": 4336,
+          "label": "Stratum V2, high difficulty (rentals)"
         }
       ],
       "features": {
         "tls": true,
         "lightning": false,
         "tor": false,
-        "sv2": false
+        "sv2": true
       },
       "notes": "Uses global low-latency infrastructure and pays 98.5% of a found block directly to the miner's wallet.",
       "stats_api": "https://atlaspool.io/data/stats-latest.json",
@@ -388,12 +434,17 @@
       "geographic_presence": "Global anycast with stratum backends in Ashburn VA (US), Portland OR (US), S\u00e3o Paulo (BR), Frankfurt (DE), London (UK), Hong Kong (HK), Mumbai (IN), Sydney (AU), and Cape Town (ZA).",
       "software": {
         "stratum": "ckpool (modified)",
-        "bitcoin": "Bitcoin Knots (modified)"
+        "bitcoin": "Bitcoin Core"
       },
       "fees": {
         "Solo": 1.5
       },
-      "leaderboard_api": "https://atlaspool.io/data/leaderboard-latest.json"
+      "leaderboard_api": "https://atlaspool.io/data/leaderboard-latest.json",
+      "open_source": {
+        "stratum_repo": "https://github.com/atlaspool/ckpool-atlaspool",
+        "node_repo": null,
+        "checked_utc": "2026-12-13"
+      }
     },
     {
       "name": "public_pool",
@@ -441,7 +492,12 @@
       "stats_api_type": "publicpool",
       "mempool_slugs": [
         "publicpool"
-      ]
+      ],
+      "open_source": {
+        "stratum_repo": "https://github.com/benjamin-wilson/public-pool",
+        "node_repo": null,
+        "checked_utc": "2026-12-13"
+      }
     },
     {
       "name": "parasite",
@@ -489,7 +545,12 @@
         "parasite"
       ],
       "stats_api": "https://parasite.space/api/pool-stats",
-      "stats_api_type": "parasite"
+      "stats_api_type": "parasite",
+      "open_source": {
+        "stratum_repo": "https://git.parasite.dev/parasitepool/ckpool",
+        "node_repo": null,
+        "checked_utc": "2026-12-13"
+      }
     },
     {
       "name": "solomining_de",
@@ -797,7 +858,12 @@
         "PPLNS": 1
       },
       "stats_api": "https://blitzpool.yourdevice.ch:3334/api/pool",
-      "stats_api_type": "blitzpool"
+      "stats_api_type": "blitzpool",
+      "open_source": {
+        "stratum_repo": "https://github.com/warioishere/blitzpool-server-rust",
+        "node_repo": "https://github.com/bitcoin/bitcoin",
+        "checked_utc": "2026-12-13"
+      }
     },
     {
       "name": "helios",

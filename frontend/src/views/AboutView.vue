@@ -93,6 +93,24 @@
         </ul>
       </section>
 
+      <section id="open-source" class="about-section">
+        <h2>Open Source Pools</h2>
+        <p>
+          Pools shown in green and marked <span class="os-chip-sample">OPEN SOURCE</span> publish the stratum server
+          software they run. Anyone can read that code to see how the pool builds block
+          templates, handles new blocks and treats its miners, and can raise issues with
+          the operator.
+        </p>
+        <p>
+          StratumRace measures speed from the outside. Open code lets you see how that
+          speed is achieved. Each marked pool's page links to its source code.
+        </p>
+        <p>
+          Pool operators can request the mark by opening an issue on our
+          <a href="https://github.com/proofofmike/stratum-race/issues" target="_blank" rel="noopener">GitHub repository</a>
+          with a link to the stratum server code their pool runs.
+        </p>
+      </section>
       <section class="about-section">
         <h2>For Pool Operators</h2>
         <p>
@@ -149,6 +167,18 @@
           <a href="https://github.com/proofofmike/stratum-race" target="_blank" rel="noopener">GitHub</a>.
           Anyone can review the code, verify the methodology, contribute improvements, or run
           their own instance.
+        </p>
+      </section>
+      <section class="about-section">
+        <h2>About This Project</h2>
+        <p>
+          StratumRace is a hobby project. Its goal is an apples-to-apples comparison: every
+          pool is measured the same way, from the same vantage points, by the same collector.
+        </p>
+        <p>
+          The site's operator,
+          <a href="https://proofofmike.com" target="_blank" rel="noopener">ProofOfMike</a>,
+          has final say on how StratumRace is run and which pools are included.
         </p>
       </section>
     </article>
@@ -216,6 +246,18 @@
   color: var(--accent);
 }
 
+.os-chip-sample {
+  display: inline-block;
+  padding: 0 0.45rem;
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--success);
+  background: rgba(52, 211, 153, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  border-radius: 999px;
+  vertical-align: 0.1em;
+}
 .about-section a {
   color: var(--accent);
   text-decoration: none;
