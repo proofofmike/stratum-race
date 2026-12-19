@@ -187,7 +187,7 @@
         </p>
         <p>
           The site's operator,
-          <a href="https://x.com/proofofmike" target="_blank" rel="noopener">@proofofmike</a>,
+          <a href="https://x.com/proofofmike" target="_blank" rel="noopener">ProofOfMike</a>,
           has final say on how StratumRace is run and which pools are included.
         </p>
       </section>
