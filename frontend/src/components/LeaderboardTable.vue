@@ -215,7 +215,10 @@ function fmtInt(val: number | null | undefined): string {
           >
             <td class="col-rank">{{ idx + 1 }}</td>
             <td class="col-pool">
-              <router-link :to="`/pool/${row.poolName}`" class="pool-link">{{ row.displayName }}</router-link><OpenSourceBadge :pool-name="row.poolName" />
+              <div class="pool-cell">
+                <router-link :to="`/pool/${row.poolName}`" class="pool-link">{{ row.displayName }}</router-link>
+                <OpenSourceBadge :pool-name="row.poolName" />
+              </div>
             </td>
             <td class="col-numeric col-median">
               <div class="median-cell">
@@ -344,7 +347,17 @@ function fmtInt(val: number | null | undefined): string {
   font-weight: 500;
   color: var(--text-primary);
 }
+/* Name truncates with an ellipsis when space runs out; the badge never shrinks. */
+.pool-cell {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
 .pool-link {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   color: inherit;
   text-decoration: none;
 }

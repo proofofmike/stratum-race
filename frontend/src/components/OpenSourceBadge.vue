@@ -42,6 +42,7 @@ const TOOLTIP =
 <style scoped>
 .os-chip {
   display: inline-block;
+  flex-shrink: 0;
   vertical-align: middle;
   margin-left: 0.45em;
   padding: 0.1rem 0.5rem;
