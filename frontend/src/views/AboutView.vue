@@ -95,18 +95,28 @@
 
       <section id="open-source" class="about-section">
         <h2>Open Source Pools</h2>
+        <p class="os-tagline"><em>Performance is measurable. Transparency makes it meaningful.</em></p>
         <p>
-          Pools shown in green and marked <span class="os-chip-sample">OPEN SOURCE</span> publish the stratum server
-          software they run. Anyone can read that code to see how the pool builds block
-          templates, handles new blocks and treats its miners, and can raise issues with
-          the operator.
+          Pools highlighted in green and marked <span class="os-chip-sample">OPEN SOURCE</span>
+          publicly release their stratum server software. Each one's pool page links to its
+          source code.
         </p>
         <p>
-          StratumRace measures speed from the outside. Open code lets you see how that
-          speed is achieved. Each marked pool's page links to its source code.
+          Bitcoin is built on the principle of "don't trust, verify." Open source extends that
+          principle to mining pools, enabling independent review and helping miners make more
+          informed decisions about where they direct their hashrate.
         </p>
         <p>
-          Pool operators can request the mark by opening an issue on our
+          Competition among mining pools drives innovation in latency and performance. Open
+          source allows the community to examine how these gains are achieved and whether they
+          come at the expense of security or reliability.
+        </p>
+        <p>
+          StratumRace measures every pool equally, open source or otherwise. The designation
+          recognizes transparency, not a performance advantage or security certification.
+        </p>
+        <p>
+          Pool operators can request the designation by opening an issue on our
           <a href="https://github.com/proofofmike/stratum-race/issues" target="_blank" rel="noopener">GitHub repository</a>
           with a link to the stratum server code their pool runs.
         </p>
@@ -246,6 +256,9 @@
   color: var(--accent);
 }
 
+.os-tagline {
+  color: var(--text-secondary);
+}
 .os-chip-sample {
   display: inline-block;
   padding: 0 0.45rem;
